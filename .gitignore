@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.installed.cfg
+.eggs/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checkers
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+apps/web/build/
+apps/web/.vite/
+*.tsbuildinfo
+
+# Runtime data
+runtime/Libraries/
+runtime/Outputs/
+runtime/chroma_db/
+.smoke_runtime/
+*.log
+*.tmp
+runs_practice.txt
+
+# Vector store persistence
+.chroma/
+chroma_db/
+milvus_data/
+
+# Generated metadata
+**/metadata.jsonl
+**/file_metadata.json
+**/folder_metadata.json
+**/function_metadata.jsonl
+
+# Models cache
+models/
+.cache/

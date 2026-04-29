@@ -1,0 +1,20 @@
+services:
+  arcs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arcs:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - ARCS_LLM_PROVIDER=${ARCS_LLM_PROVIDER:-openai}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ARCS_LOCAL_BASE_URL=${ARCS_LOCAL_BASE_URL:-}
+      - ARCS_LOCAL_API_KEY=${ARCS_LOCAL_API_KEY:-}
+      - ARCS_LOCAL_MODEL=${ARCS_LOCAL_MODEL:-}
+      - ARCS_VECTOR_BACKEND=${ARCS_VECTOR_BACKEND:-chroma}
+      - ARCS_CORS_ORIGINS=${ARCS_CORS_ORIGINS:-*}
+    volumes:
+      - ./runtime/Libraries:/app/runtime/Libraries
+      - ./runtime/Outputs:/app/runtime/Outputs
+      - ./runtime/chroma_db:/app/runtime/chroma_db

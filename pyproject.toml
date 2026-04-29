@@ -1,0 +1,173 @@
+[build-system]
+# PEP 639 ``license`` and ``license-files`` were stabilised in
+# setuptools 77; pin to that minimum so the wheel build emits the
+# modern metadata fields without deprecation warnings.
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcs"
+version = "0.2.1"
+description = "ARCS — Agentic Retrieval-Augmented Code Synthesis with Iterative Refinement."
+readme = "README.md"
+requires-python = ">=3.10"
+# PEP 639 SPDX expression. The legacy ``License :: ...`` classifier is
+# omitted because the SPDX field is now the canonical source.
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Triad National Security, LLC (Los Alamos National Laboratory)" }
+]
+keywords = [
+    "agents",
+    "agentic",
+    "code-generation",
+    "code-synthesis",
+    "rag",
+    "retrieval-augmented",
+    "iterative-refinement",
+    "langchain",
+    "langgraph",
+    "llm",
+    "lanl",
+    "research",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Code Generators",
+]
+
+# Core install is intentionally tiny: just the typed contracts, the
+# in-memory event stream, the framework, and the evaluation harness.
+# Anything that pulls in a heavy SDK (LangChain, vector stores, server,
+# torch) lives behind an extra and is lazy-imported.
+dependencies = [
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1.0",
+    "typing-extensions>=4.9",
+]
+
+[project.optional-dependencies]
+# LangChain / LangGraph stack — required for the production workflows.
+langchain = [
+    "langchain>=0.3",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.3",
+    "langgraph>=0.5",
+    "openai>=1.40",
+]
+# Embedded ChromaDB connector + its embedding model.
+chroma = [
+    "chromadb>=0.5",
+    "sentence-transformers>=2.6",
+    "pandas>=2.1",
+]
+# Milvus connector.
+milvus = [
+    "langchain-milvus>=0.1",
+    "pymilvus>=2.4",
+    "milvus-lite>=2.5; platform_system != 'Windows'",
+    "sentence-transformers>=2.6",
+    "pandas>=2.1",
+]
+# Codebase-metadata generator (uses tqdm + stdlib_list).
+ingest = [
+    "tqdm>=4.66",
+    "stdlib-list>=0.10",
+    "pandas>=2.1",
+]
+# HTTP / WebSocket server.
+server = [
+    "fastapi>=0.115,<0.130",
+    "uvicorn[standard]>=0.30",
+    "websockets>=13",
+    "python-multipart>=0.0.9",
+]
+# Local HuggingFace transformer support.
+onprem = [
+    "torch>=2.2",
+    "transformers>=4.40",
+    "huggingface-hub>=0.24",
+]
+# Static / dynamic analysis tooling for the research evaluation harness.
+analysis = [
+    "pylint>=3.0",
+    "flake8>=7.0",
+    "mypy>=1.8",
+    "radon>=6.0",
+    "memory-profiler>=0.61",
+]
+dev = [
+    "arcs[langchain,ingest,server]",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.8",
+    "build>=1.2",
+]
+all = [
+    "arcs[langchain,chroma,milvus,ingest,server,onprem,analysis]",
+]
+
+[project.urls]
+Homepage = "https://github.com/lanl/arcs"
+Repository = "https://github.com/lanl/arcs"
+Issues = "https://github.com/lanl/arcs/issues"
+Documentation = "https://github.com/lanl/arcs/tree/main/docs"
+
+[project.scripts]
+arcs = "arcs.cli:main"
+arcs-server = "arcs.server.app:run"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["arcs*"]
+
+[tool.setuptools.package-data]
+"arcs.prompts" = ["*.json"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers -p no:langsmith"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "asyncio: mark a test as using asyncio",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = [
+    "E501",   # line length is enforced by ``line-length`` separately
+    "SIM115", # multilang tools intentionally manage temp files explicitly
+    "SIM117", # parallel ``with`` keeps env-mock readable in tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI's dependency-injection pattern requires call-in-default for
+# ``File`` / ``Form`` / ``Depends``. Suppress the B008 warning there.
+"src/arcs/server/app.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+strict_optional = true

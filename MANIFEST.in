@@ -1,0 +1,12 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include pyproject.toml
+include requirements.txt
+include docs/arcs.png
+recursive-include src/arcs *.json
+recursive-include src/arcs *.py
+prune tests
+prune apps
+prune runtime

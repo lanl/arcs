@@ -1,0 +1,32 @@
+# Convenience requirements for development. Mirrors the `dev` extra in
+# pyproject.toml so a contributor can do:
+#   pip install -r requirements.txt
+# and get the same set you'd see from `pip install -e ".[dev]"`.
+#
+# For a minimal core install, prefer `pip install arcs` (or `pip install -e .`).
+
+pydantic>=2.7,<3
+python-dotenv>=1.0
+typing-extensions>=4.9
+
+# langchain extra
+langchain>=0.3
+langchain-core>=0.3
+langchain-openai>=0.3
+langgraph>=0.5
+openai>=1.40
+
+# chroma extra
+chromadb>=0.5
+sentence-transformers>=2.6
+pandas>=2.1
+
+# ingest extra
+tqdm>=4.66
+stdlib-list>=0.10
+
+# server extra
+fastapi>=0.115,<0.130
+uvicorn[standard]>=0.30
+websockets>=13
+python-multipart>=0.0.9
